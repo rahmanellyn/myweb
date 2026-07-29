@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio & Riset - Rahma Neliyana</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        amberGold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+        }
+        .gradient-bg-gold {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-200/60 dark:border-slate-800/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <span class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30 transform group-hover:scale-105 transition-transform">
+                        RN
+                    </span>
+                    <span class="font-bold text-lg tracking-tight hover:text-indigo-500 transition-colors">
+                        Rahma<span class="text-indigo-500">Neliyana</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#tentang" class="text-sm font-medium hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Tentang</a>
+                    <a href="#keahlian" class="text-sm font-medium hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Keahlian</a>
+                    <a href="#proyek" class="text-sm font-medium hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Proyek & Riset</a>
+                    <a href="#pengalaman" class="text-sm font-medium hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Pengalaman</a>
+                    <a href="#prestasi" class="text-sm font-medium hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Prestasi</a>
+                    <a href="#kontak" class="text-sm font-medium hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-3">
+                    <!-- Theme Switcher Button -->
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all duration-200" title="Beralih Tema">
+                        <i id="themeIcon" class="fas fa-moon text-base"></i>
+                    </button>
+
+                    <!-- Direct Contact CTA -->
+                    <a href="https://wa.me/6285809343084" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white gradient-bg rounded-xl shadow-lg shadow-indigo-500/20 hover:opacity-95 transition-all transform hover:-translate-y-0.5">
+                        <i class="fab fa-whatsapp mr-2 text-base"></i> Hubungi WA
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-4 pt-2 pb-6 space-y-3">
+            <a href="#tentang" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-800">Tentang Saya</a>
+            <a href="#keahlian" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-800">Keahlian & Pillars</a>
+            <a href="#proyek" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-800">Proyek Data & Riset</a>
+            <a href="#pengalaman" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-800">Pengalaman Kerja</a>
+            <a href="#prestasi" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-800">Prestasi Hijabfluencer</a>
+            <a href="#kontak" class="mobile-link block px-3 py-2 rounded-lg text-base font-medium hover:bg-slate-200 dark:hover:bg-slate-800">Kontak Media Sosial</a>
+            <a href="https://wa.me/6285809343084" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 font-semibold text-white gradient-bg rounded-xl shadow-md">
+                <i class="fab fa-whatsapp mr-1"></i> WhatsApp Langsung
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="tentang" class="pt-32 pb-16 md:pt-36 md:pb-24 overflow-hidden relative">
+        <!-- Glow Decorative Elements -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-80 h-80 bg-pink-500/10 dark:bg-pink-500/15 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Intro -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs sm:text-sm font-semibold">
+                        <i class="fas fa-crown text-amber-500"></i>
+                        <span>Top 25 Putri Hijabfluencer Lampung 2026</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Halo, Saya <br>
+                        <span class="gradient-text">Rahma Neliyana</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-700 dark:text-slate-300 font-semibold">
+                        <span id="typingEffect" class="text-indigo-600 dark:text-indigo-400 font-bold"></span><span class="animate-pulse">|</span>
+                    </p>
+
+                    <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Lulusan <strong>Sains Data (ITERA)</strong> yang berdedikasi mengintegrasikan analisis data analitis (Python, Machine Learning, SARIMA, BPMN SPBE) dengan dunia kreatif, <em>modest fashion</em>, serta <em>public speaking</em> sebagai penggerak inspirasi muslimah muda.
+                    </p>
+
+                    <!-- Clickable Action Buttons -->
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
+                        <a href="#proyek" class="px-6 py-3 rounded-xl font-semibold text-white gradient-bg shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <span>Lihat Karya & Riset</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                        <button onclick="copyEmail()" class="px-5 py-3 rounded-xl font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-all flex items-center gap-2">
+                            <i class="far fa-envelope text-indigo-500"></i>
+                            <span>Salin Email</span>
+                        </button>
+                    </div>
+
+                    <!-- Clickable Social Links -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tautan Langsung:</span>
+                        <div class="flex items-center gap-3">
+                            <!-- UBAH: Instagram Resmi @rahmanellyana -->
+                            <a href="https://instagram.com/rahmanellyana" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-pink-600 hover:text-white transition-all shadow-sm" title="Instagram @rahmanellyana">
+                                <i class="fab fa-instagram text-lg"></i>
+                            </a>
+                            <a href="https://wa.me/6285809343084" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-emerald-500 hover:text-white transition-all shadow-sm" title="WhatsApp 085809343084">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                            </a>
+                            <a href="mailto:rahmaneliyanaa@gmail.com" class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:bg-red-500 hover:text-white transition-all shadow-sm" title="Email rahmaneliyanaa@gmail.com">
+                                <i class="fas fa-envelope text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avatar Profile Showcase -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 rounded-3xl gradient-bg opacity-75 blur-xl group-hover:opacity-100 transition duration-500"></div>
+                        <div class="relative bg-white dark:bg-slate-800 p-3 rounded-3xl shadow-2xl border border-slate-200/50 dark:border-slate-700/50 max-w-sm">
+                            <img src="https://placehold.co/450x580/312e81/ffffff?text=Rahma+Neliyana+Top+25" 
+                                 alt="Rahma Neliyana Top 25 Putri Hijabfluencer" 
+                                 class="w-full h-96 object-cover rounded-2xl shadow-inner">
+                            <!-- Floating Badge -->
+                            <div class="absolute -bottom-5 -right-3 glass p-3.5 rounded-2xl shadow-xl border border-amber-500/30 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center font-bold text-lg">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Gelar Prestasi</p>
+                                    <p class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400">Putri Hijabfluencer '26</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metric Highlights -->
+    <section class="py-8 bg-slate-100/70 dark:bg-slate-800/50 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-3">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">120+</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Dokumen Probis Mapped (BRIN)</p>
+                </div>
+                <div class="p-3">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">89.5%</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Akurasi Machine Learning NLP</p>
+                </div>
+                <div class="p-3">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-amber-500">Top 25</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Putri Hijabfluencer Lampung</p>
+                </div>
+                <div class="p-3">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">50+</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Konten Digital & Media Sosial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Skills & Influence Pillars -->
+    <section id="keahlian" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-bold text-indigo-500 tracking-widest mb-2">Bidang Keahlian</h2>
+                <p class="text-3xl sm:text-4xl font-bold">Data Science, Media & Pengaruh</p>
+                <div class="w-16 h-1 gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pillar 1: Data Analytics & Machine Learning -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Data Science & Analytics</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Menguasai pemodelan statistik, NLP Naïve Bayes, deret waktu SARIMA, analisis arsitektur SPBE, serta visualisasi data bisnis interaktif.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Python (Expert)</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">R Studio (Expert)</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">NLP Naïve Bayes</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">SARIMA Forecasting</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Bizagi BPMN</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Power BI & Excel</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Digital Content & Strategy -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Digital Content Creation</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Merancang strategi konten media sosial Instagram & TikTok, penulisan naskah (copywriting), video editing, serta desain komunikasi visual.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Content Strategy</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Video Editing (CapCut/Premiere)</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Canva Design</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Copywriting</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Social Media Analytics</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Public Speaking & Modest Fashion -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-amber-500/30 dark:border-amber-500/20 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Syiar & Public Speaking</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                        Public speaker, ambassador FESyar Bank Indonesia Lampung, pembicara talkshow, serta penggerak *Beauty with Purpose* untuk muslimah.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Public Speaking</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Talkshow Speaker</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Modest Fashion</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Community Driver</span>
+                        <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-xs font-semibold rounded-lg">Brand Ambassadorship</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Research Showcase -->
+    <section id="proyek" class="py-20 bg-slate-100/50 dark:bg-slate-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-xs uppercase font-bold text-indigo-500 tracking-widest mb-2">Showcase Karya & Paper</h2>
+                <p class="text-3xl sm:text-4xl font-bold">Proyek Analisis Data & Syiar</p>
+                <div class="w-16 h-1 gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Project Category Filter Buttons -->
+            <div class="flex justify-center flex-wrap gap-2 mb-12">
+                <button onclick="filterProjects('all')" class="filter-btn active px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md">Semua Portofolio</button>
+                <button onclick="filterProjects('data')" class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Data & Machine Learning</button>
+                <button onclick="filterProjects('prestasi')" class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Prestasi & Syiar</button>
+                <button onclick="filterProjects('konten')" class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">Kampanye Digital</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- UBAH: Card Publikasi Baru Telcomatics -->
+                <div class="project-card data bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-indigo-950">
+                        <img src="https://placehold.co/600x400/1e1b4b/ffffff?text=Laser+Metal+Deposition+Telcomatics" 
+                             alt="Product Quality Classification Laser Metal Deposition" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Product Quality Classification Based on Machine Learning in Quality Control LMD Process', 'Jurnal Publikasi Telcomatics: Penelitian pengembangan model Machine Learning untuk klasifikasi kualitas produk secara otomatis pada sistem Quality Control manufaktur Laser Metal Deposition.', ['Machine Learning', 'Quality Control', 'Laser Metal Deposition', 'Telcomatics', 'Python'], 'https://placehold.co/600x400/1e1b4b/ffffff?text=Laser+Metal+Deposition+Telcomatics')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">Jurnal Telcomatics</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2 line-clamp-2">Product Quality Classification in Laser Metal Deposition System</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Penerapan Machine Learning untuk otomatisasi klasifikasi kualitas produk dalam sistem Quality Control manufaktur presisi.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Machine Learning</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Telcomatics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 1: BRIN SPBE & Naive Bayes -->
+                <div class="project-card data bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-indigo-900">
+                        <img src="https://placehold.co/600x400/1e1b4b/ffffff?text=Pemetaan+BRIN+%26+NLP" 
+                             alt="Pemetaan Proses Bisnis BRIN & NLP Naive Bayes" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Pemetaan Proses Bisnis BRIN & NLP Naïve Bayes', 'Analisis Pemetaan Transformasi Arsitektur SPBE & Predictive Modeling Status BPMN di Badan Riset & Inovasi Nasional (BRIN). Mengurai 546 entri hirarki proses bisnis dengan akurasi model Multinomial Naïve Bayes sebesar 89.5%.', ['Python', 'NLP Naive Bayes', 'BPMN', 'SPBE', 'BRIN'], 'https://placehold.co/600x400/1e1b4b/ffffff?text=Pemetaan+BRIN+%26+NLP')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">Magang BRIN & Machine Learning</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2">BRIN Business Process & NLP Naïve Bayes</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Analisis arsitektur SPBE untuk 546 hirarki proses bisnis serta otomasi prediksi klasifikasi status BPMN (Akurasi 89.5%).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Python</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">NLP Naïve Bayes</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">BPMN SPBE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: SARIMA Bakauheni Research Paper -->
+                <div class="project-card data bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/0f172a/ffffff?text=SARIMA+Bakauheni+Paper" 
+                             alt="Forecasting Passenger Volume SARIMA Paper" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Paper Riset SARIMA: Pelabuhan Bakauheni', 'Penelitian deret waktu untuk meramalkan jumlah penumpang kapal feri di Pelabuhan Bakauheni Lampung menggunakan Seasonal ARIMA (2,1,1)(0,1,0)12. Menghasilkan akurasi prediksi sebesar 88.53% (MAPE 11.47%).', ['R Studio', 'Time Series', 'SARIMA', 'BPS Data'], 'https://placehold.co/600x400/0f172a/ffffff?text=SARIMA+Bakauheni+Paper')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">Jurnal & Penelitian Terpublikasi</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2">Ferry Passenger Forecasting (SARIMA)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Pemodelan SARIMA (2,1,1)(0,1,0)12 untuk prediksi fluktuasi penumpang di Pelabuhan Bakauheni (Akurasi 88.53%).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Time Series</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">SARIMA</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">R Studio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Putri Hijabfluencer & Bank Indonesia Talkshow -->
+                <div class="project-card prestasi konten bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-amber-500/30 dark:border-amber-500/20 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-amber-900">
+                        <img src="https://placehold.co/600x400/78350f/ffffff?text=Putri+Hijabfluencer+%26+BI" 
+                             alt="Putri Hijabfluencer & FESyar Bank Indonesia" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Talkshow FESyar Bank Indonesia Lampung 2026', 'Menjadi Ambassador & Pembicara Talkshow pada Lampung Sharia Economic Festival (FESyar) 2026 bekerja sama dengan Bank Indonesia Perwakilan Lampung untuk menyuarakan literasi keuangan syariah dan pemberdayaan muslimah.', ['Public Speaking', 'Bank Indonesia', 'Syiar Digital', 'Putri Hijab'], 'https://placehold.co/600x400/78350f/ffffff?text=Putri+Hijabfluencer+%26+BI')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-amber-500 uppercase tracking-wider">Public Speaking & Syiar</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2">FESyar Bank Indonesia Talkshow</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Pembicara edukasi keuangan syariah & pemberdayaan perempuan muda dalam ajang Lampung Sharia Economic Festival.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-medium">Bank Indonesia</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-medium">Talkshow</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 font-medium">Modest Fashion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Pempek Tenda Biru Campaign -->
+                <div class="project-card konten bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/831843/ffffff?text=Pempek+Tenda+Biru+Media" 
+                             alt="Digital Campaign Pempek Tenda Biru" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Kampanye Digital - Pempek Tenda Biru', 'Merancang strategi konten Instagram & TikTok, pembuatan video promosi produk kuliner, penulisan copy kreatif, serta analisis engagement penonton untuk meningkatkan penjualan lokal.', ['CapCut', 'Canva', 'Social Media Analytics', 'Copywriting'], 'https://placehold.co/600x400/831843/ffffff?text=Pempek+Tenda+Biru+Media')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">Digital Content Creation</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2">Pempek Tenda Biru Marketing</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Produksi konten promosi kuliner harian di Instagram & TikTok untuk peningkatan brand awareness dan interaksi audience.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Instagram & TikTok</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Short Video</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: HMSD Adyatama ITERA Media -->
+                <div class="project-card konten bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/312e81/ffffff?text=Creative+Media+HMSD" 
+                             alt="Creative Media HMSD Adyatama ITERA" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Media & Desain HMSD Adyatama ITERA', 'Memproduksi 50+ konten media kreatif untuk Instagram Himpunan Mahasiswa Sains Data ITERA, merancang materi visual untuk 20+ acara akademik, serta memimpin administrasi departemen.', ['Canva', 'Content Strategy', 'Team Lead', 'Social Media'], 'https://placehold.co/600x400/312e81/ffffff?text=Creative+Media+HMSD')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">Organisasi Sains Data ITERA</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2">HMSD Adyatama Media Creative</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Pengelolaan strategi media, pembuatan 50+ materi visual akademik, dan sekretaris Departemen Media Kreatif.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Sains Data ITERA</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">Visual Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: SANEDU Data Analysis -->
+                <div class="project-card data bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700/60 shadow-lg group hover:-translate-y-1 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48 bg-slate-900">
+                        <img src="https://placehold.co/600x400/065f46/ffffff?text=SANEDU+Data+Analyst" 
+                             alt="SANEDU Data Analysis & Reporting" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                            <button onclick="openModal('Analisis Data Pendidikan - SANEDU', 'Mengolah dataset operasional pendidikan, menyusun laporan performa pengguna, serta menyajikan insight berbasis data untuk optimasi layanan platform edukasi SANEDU di Bandar Lampung.', ['Python', 'SQL', 'Data Analytics', 'Excel'], 'https://placehold.co/600x400/065f46/ffffff?text=SANEDU+Data+Analyst')" class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">Data Analytics Practice</span>
+                        <h3 class="text-lg font-bold mt-1 mb-2">SANEDU Educational Data Analytics</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                            Penyusunan dashboard & pelaporan performa operasional pendidikan berbasis data kuantitatif.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">SQL & Excel</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-medium">SANEDU</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Timeline -->
+    <section id="pengalaman" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-bold text-indigo-500 tracking-widest mb-2">Perjalanan Professional</h2>
+                <p class="text-3xl sm:text-4xl font-bold">Pengalaman Kerja & Pendidikan</p>
+                <div class="w-16 h-1 gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Timeline Structure -->
+            <div class="relative border-l-2 border-indigo-500/30 dark:border-indigo-500/20 ml-4 md:ml-32 space-y-12">
+                
+                <!-- Experience Item 1: SANEDU -->
+                <div class="relative pl-8 md:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-slate-900 group-hover:scale-125 transition-transform"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 text-sm font-bold text-indigo-600 dark:text-indigo-400 w-28 text-right">
+                        Sep 2025 - Des 2025
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-md">
+                        <span class="md:hidden text-xs font-bold text-indigo-500 block mb-1">Sep 2025 - Des 2025</span>
+                        <h3 class="text-lg font-bold">Data Analyst</h3>
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">SANEDU • Bandar Lampung</p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Mengolah dataset performa belajar pengguna, memetakan indikator kuantitatif, serta menyajikan rekomendasi berbasis data untuk peningkatan kualitas layanan edukasi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2: BRIN -->
+                <div class="relative pl-8 md:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-slate-900 group-hover:scale-125 transition-transform"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 text-sm font-bold text-indigo-600 dark:text-indigo-400 w-28 text-right">
+                        Jun 2025 - Ags 2025
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-md">
+                        <span class="md:hidden text-xs font-bold text-indigo-500 block mb-1">Jun 2025 - Ags 2025</span>
+                        <h3 class="text-lg font-bold">Data Analyst Intern</h3>
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">Badan Riset dan Inovasi Nasional (BRIN)</p>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 text-sm space-y-1.5 leading-relaxed">
+                            <li>Menganalisis 120+ dokumen proses bisnis sesuai standar regulasi SPBE Perpres 95/2018 & PermenPANRB 5/2023.</li>
+                            <li>Mengidentifikasi 80+ proses bisnis *obsolete* serta 40+ proses yang diperbarui.</li>
+                            <li>Mengembangkan 50+ diagram BPMN menggunakan Bizagi Modeler.</li>
+                            <li>Menerapkan model Machine Learning NLP Naïve Bayes untuk klasifikasi otomatis status diagram BPMN (Akurasi 89.5%).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3: Content Creator & Analyst Putri Hijabfluencer -->
+                <div class="relative pl-8 md:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-white dark:ring-slate-900 group-hover:scale-125 transition-transform"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 text-sm font-bold text-amber-600 dark:text-amber-400 w-28 text-right">
+                        Feb 2026 - Jul 2026
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-amber-500/30 dark:border-amber-500/20 shadow-md">
+                        <span class="md:hidden text-xs font-bold text-amber-500 block mb-1">Feb 2026 - Jul 2026</span>
+                        <h3 class="text-lg font-bold">Content Creator & Analyst</h3>
+                        <p class="text-sm font-semibold text-amber-600 dark:text-amber-400 mb-2">Putri Hijabfluencer Lampung</p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Merancang strategi konten reels & TikTok bertema *modest fashion, beauty, & lifestyle*, mengoptimalkan jangkauan media sosial, serta memandu sesi *talkshow* interaktif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4: Pempek Tenda Biru -->
+                <div class="relative pl-8 md:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-slate-900 group-hover:scale-125 transition-transform"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 text-sm font-bold text-indigo-600 dark:text-indigo-400 w-28 text-right">
+                        Apr 2026 - Mei 2026
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-md">
+                        <span class="md:hidden text-xs font-bold text-indigo-500 block mb-1">Apr 2026 - Mei 2026</span>
+                        <h3 class="text-lg font-bold">Content Kreator</h3>
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-2">Pempek Tenda Biru • Bandar Lampung</p>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Mengelola konten promosi musiman di Instagram dan TikTok, fotografi produk, copywriting promosi, serta evaluasi metrik keterlibatan pelanggan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education & Certifications -->
+                <div class="relative pl-8 md:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-slate-900 group-hover:scale-125 transition-transform"></div>
+                    <div class="hidden md:block absolute -left-36 top-1 text-sm font-bold text-indigo-600 dark:text-indigo-400 w-28 text-right">
+                        Pendidikan
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-md space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-500 uppercase">Gelar Sarjana</span>
+                            <h3 class="text-lg font-bold">S1 Sains Data (Data Science)</h3>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Institut Teknologi Sumatera (ITERA)</p>
+                        </div>
+                        <hr class="border-slate-200 dark:border-slate-700">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-500 uppercase">Sertifikasi Professional</span>
+                            <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-1 mt-1">
+                                <li>• <strong>Data Analyst Certification</strong> — Yureka Education Course (2026)</li>
+                                <li>• <strong>Data Analyst Intensive Course</strong> — MySkill (2026)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi & Official Photoshoot Showcase -->
+    <section id="prestasi" class="py-20 bg-slate-100/50 dark:bg-slate-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-bold text-amber-500 tracking-widest mb-2">Penghargaan & Dokumentasi</h2>
+                <p class="text-3xl sm:text-4xl font-bold">Top 25 Putri Hijabfluencer Lampung 2026</p>
+                <div class="w-16 h-1 gradient-bg-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- UBAH: Galeri Foto Kegiatan PDF/PPTX -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Foto 1: Profil Selempang -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://placehold.co/500x650/451a03/ffffff?text=Rahma+Neliyana+Top+25+Sash" alt="Rahma Neliyana Top 25 Sash" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute bottom-3 left-3 bg-amber-500 text-white text-xs px-3 py-1 rounded-lg font-semibold shadow">Profil Utama</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-base mb-1">Syiar & Modest Fashion</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Mewakili generasi muslimah muda berprestasi di Lampung.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2: Audisi Batch 1 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://placehold.co/500x650/1e293b/ffffff?text=Audisi+Batch+1+Group" alt="Audisi Batch 1 Putri Hijabfluencer" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute bottom-3 left-3 bg-indigo-600 text-white text-xs px-3 py-1 rounded-lg font-semibold shadow">Tahap Audisi</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-base mb-1">Audisi Batch 1</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Lolos seleksi berkas, catwalk, dan ujian wawasan dari ratusan peserta.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3: Official Photoshoot -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://placehold.co/500x650/312e81/ffffff?text=How+I+Love+Being+A+Woman" alt="Official Photoshoot MATT PORTRAIT" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute bottom-3 left-3 bg-pink-600 text-white text-xs px-3 py-1 rounded-lg font-semibold shadow">Photoshoot</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-base mb-1">How I Love Being A Woman</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Kolaborasi photoshoot bersama fotografer profesional <a href="https://instagram.com/MATT.PORTRAIT" target="_blank" class="text-amber-500 font-semibold underline">@MATT.PORTRAIT</a>.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 4: Talkshow BI Lampung -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://placehold.co/500x650/065f46/ffffff?text=Talkshow+FESyar+BI+Lampung" alt="Talkshow FESyar Bank Indonesia Lampung" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute bottom-3 left-3 bg-emerald-600 text-white text-xs px-3 py-1 rounded-lg font-semibold shadow">Talkshow</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-base mb-1">FESyar Bank Indonesia</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Pembicara edukasi keuangan syariah di Lampung Sharia Economic Festival.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 5: Grand Final Awarding -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-amber-500/40 col-span-1 md:col-span-2 lg:col-span-2">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://placehold.co/800x500/78350f/ffffff?text=Grand+Final+Awarding+Certificate+%26+Trophy" alt="Malam Puncak Grand Final Awarding" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                        <span class="absolute bottom-3 left-3 bg-amber-500 text-white text-xs px-3 py-1 rounded-lg font-semibold shadow">Malam Puncak</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-base mb-1">Malam Puncak Penobatan Grand Final</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Penerimaan Sertifikat Penghargaan Resmi, Trophy, dan Buket Kemenangan Top 25 Putri Hijabfluencer Lampung 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-xs uppercase font-bold text-indigo-500 tracking-widest mb-2">Mari Berkolaborasi</h2>
+                <p class="text-3xl sm:text-4xl font-bold">Hubungi Rahma Neliyana</p>
+                <div class="w-16 h-1 gradient-bg mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Info Left Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-lg space-y-6">
+                        <h3 class="text-xl font-bold mb-4">Informasi Kontak & Sosmed</h3>
+                        
+                        <!-- UBAH: Clickable Instagram Link @rahmanellyana -->
+                        <div class="flex items-start gap-4">
+                            <a href="https://instagram.com/rahmanellyana" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center shrink-0 mt-1 hover:bg-pink-500 hover:text-white transition-all">
+                                <i class="fab fa-instagram text-lg"></i>
+                            </a>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Instagram Resmi</p>
+                                <a href="https://instagram.com/rahmanellyana" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-slate-800 dark:text-slate-100 hover:text-pink-500 transition-colors block">
+                                    @rahmanellyana
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Clickable Email Link -->
+                        <div class="flex items-start gap-4">
+                            <a href="mailto:rahmaneliyanaa@gmail.com" class="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center shrink-0 mt-1 hover:bg-red-500 hover:text-white transition-all">
+                                <i class="fas fa-envelope text-lg"></i>
+                            </a>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Email Utama</p>
+                                <a href="mailto:rahmaneliyanaa@gmail.com" class="font-bold text-sm text-slate-800 dark:text-slate-100 hover:text-red-500 transition-colors block">
+                                    rahmaneliyanaa@gmail.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Clickable WhatsApp Link -->
+                        <div class="flex items-start gap-4">
+                            <a href="https://wa.me/6285809343084" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0 mt-1 hover:bg-emerald-500 hover:text-white transition-all">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                            </a>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">WhatsApp / Telepon</p>
+                                <a href="https://wa.me/6285809343084" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-slate-800 dark:text-slate-100 hover:text-emerald-500 transition-colors block">
+                                    +62 858-0934-3084
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0 mt-1">
+                                <i class="fas fa-map-marker-alt text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Lokasi Domino</p>
+                                <p class="font-bold text-sm text-slate-800 dark:text-slate-100">
+                                    Bintaro, Pesanggrahan, Jakarta Selatan & Bandar Lampung
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Form Right Card -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-lg space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-2">Nama Anda</label>
+                                <input type="text" required placeholder="Nama Lengkap / Instansi" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-2">Email Anda</label>
+                                <input type="email" required placeholder="nama@domain.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-2">Subjek Kerjasama</label>
+                            <input type="text" required placeholder="Proyek Analisis Data / Endorsement / Public Speaking" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-2">Pesan Kemitraan</label>
+                            <textarea rows="4" required placeholder="Tuliskan detail tawaran kolaborasi atau pertanyaan Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-white gradient-bg shadow-lg shadow-indigo-500/25 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane text-sm"></i>
+                            <span>Kirim Pesan Sekarang</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>© 2026 Rahma Neliyana (Sains Data ITERA). Top 25 Putri Hijabfluencer Lampung.</p>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700 transform transition-all duration-300">
+            <div class="relative h-56">
+                <img id="modalImg" src="" alt="Detail Proyek" class="w-full h-full object-cover">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/60 text-white flex items-center justify-center hover:bg-slate-900 transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <h3 id="modalTitle" class="text-2xl font-bold"></h3>
+                <p id="modalDesc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"></p>
+                <div>
+                    <h4 class="text-xs uppercase font-bold text-slate-400 mb-2">Teknologi & Tools:</h4>
+                    <div id="modalTags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="pt-4 flex justify-end">
+                    <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 font-semibold text-sm hover:opacity-80 transition-opacity">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i id="toastIcon" class="fas fa-check-circle text-emerald-400 dark:text-emerald-600 text-lg"></i>
+        <span id="toastMsg" class="text-sm font-medium">Pesan berhasil dikirim!</span>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Dark / Light Theme Toggle
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.className = 'fas fa-sun text-amber-500 text-base';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                themeIcon.className = 'fas fa-moon text-base';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Mobile Menu Drawer Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Typing Effect in Hero Section
+        const roles = [
+            "Data Science Graduate (ITERA)",
+            "Top 25 Putri Hijabfluencer",
+            "Machine Learning Specialist",
+            "Digital Content Creator",
+            "Public Speaker & Syiar Ambassador"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingEffect');
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                isDeleting = true;
+                setTimeout(type, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 40 : 80);
+            }
+        }
+        type();
+
+        // Project Filtering Logic
+        function filterProjects(category) {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'dark:bg-slate-800');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+            event.target.classList.remove('bg-white', 'dark:bg-slate-800');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Popup Logic
+        function openModal(title, desc, tags, img) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalImg').src = img;
+            
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'text-xs px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-semibold';
+                span.innerText = tag;
+                tagsContainer.appendChild(span);
+            });
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copy Email function
+        function copyEmail() {
+            const email = "rahmaneliyanaa@gmail.com";
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast("Email rahmaneliyanaa@gmail.com berhasil disalin!");
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3200);
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showToast("Terima kasih! Pesan Anda telah dikirim ke Rahma Neliyana.");
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</body>
+</html>
